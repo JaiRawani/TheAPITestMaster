@@ -1,0 +1,28 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+
+<suite name="API Test Master Suite" verbose="1" parallel="false">
+
+    <listeners>
+        <listener class-name="com.apimaster.tests.ExtentTestNGListener"/>
+    </listeners>
+
+    <!-- Phase 1: Generate AI Tests -->
+    <test name="AI Generation Phase">
+        <classes>
+            <class name="com.apimaster.tests.TestMasterAction"/>
+        </classes>
+    </test>
+
+    <!-- Phase 2: Execute Generated Tests -->
+    <!--
+         NOTE:
+         GeneratedApiTests will run only in the NEXT execution cycle
+         because it is created during Phase 1.
+    -->
+    <test name="Generated Tests Phase">
+        <classes>
+            <class name="com.apimaster.generator.TestFileWriter"/>
+        </classes>
+    </test>
+
+</suite>
